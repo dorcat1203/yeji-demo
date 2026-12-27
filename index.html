@@ -46,10 +46,10 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(470px,94vw);font-size:
 <div id="cd" role="status" hidden></div>
 <dialog id="dlg"><h2 id="dT"></h2><div id="dB"></div><p id="dE" class="bad"></p><div class="two"><button id="dX">取消</button><button id="dD" class="bad">刪掉</button><button id="dO" class="main">好</button></div></dialog>
 <script>
-const $=i=>document.getElementById(i),m=n=>(+n).toLocaleString('en-US'),KEY='yeji-demo-3',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),m=n=>(+n).toLocaleString('en-US'),KEY='yeji-demo-4',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},clock=()=>new Date().toTimeString().slice(0,5);
 // cfg 設定、days 每天每位設計師的單子
-let B={cfg:{D:['小花'],A:['小安','小樂','小可'],Q:[150,200,250,300,400,450,500,550],shop:50,pt:50},days:{}};
+let B={cfg:{D:['小花'],A:['小安','小樂','小可'],Q:[150,200,250,300,400,450,500,550],shop:50,pt:50,sp:[{name:'漲價前',from:'2026-01-01',to:'2026-11-30',pt:45}]},days:{}};
 let day=today(),live=true,cur='',tab='in',num='',undo={},pg=null,rev=null,fresh=false,mon='';
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg&&o.days)B=o;else if(!o)fresh=true}catch(e){}
 B.work??={};B.closed??={};B.adj??={};
@@ -63,7 +63,7 @@ function seed(){
   D.forEach((n,q)=>{if(wk===(q%5)+1||rnd()<.04)return;const s=blank(),k=Math.max(3,Math.round(busy[q]*(wk%6?1:1.25)*(.75+rnd()*.5))),ts=[...Array(k)].map(()=>from+rnd()*(end-from)).sort((a,b)=>a-b);
    ts.forEach(t=>{const r=rnd(),x={id:s.n++,t:'amt',v:one(money),note:r<.05?'轉':r<.08?'染髮':r<.1?'熟客':'',at:hm(t)};if(rnd()<.015){x.del=1;(s.hist??=[]).push({at:day.replace(/-0?/g,'/')+' '+x.at+':00',a:'劃掉前 '+m(x.v),b:'劃掉'})}s.rows.push(x)});
    A.forEach(w=>{if(rnd()<.45){const c=int(1,5);for(let i=0;i<c;i++)s.rows.push({id:s.n++,t:'pt',who:w,v:1,note:'',at:hm(ts[(i*7+w.charCodeAt(1))%ts.length])})}});if(rnd()<.05)s.rows.push({id:s.n++,t:'pt',who:one(A),v:2,sp:1,note:'S 圈圈',at:hm(end)});
-   if(!isT&&day!==open){s.done={by:'店長',at:day+' 21:00',rate:{shop:50,pt:50}};s.last=s.rows.map(x=>({id:x.id,x:text(x)}))}B.days[day][n]=s});
+   if(!isT&&day!==open){s.done={by:'店長',at:day+' 21:00',rate:{shop:50,pt:day<'2026-12-01'?45:50}};s.last=s.rows.map(x=>({id:x.id,x:text(x)}))}B.days[day][n]=s});
   if(!isT&&day!==open)B.closed[day]={at:day+' 21:00'}}
 }
 let raw=null;function save(){try{raw=JSON.stringify(B);localStorage.setItem(KEY,raw);return true}catch(e){say('存不進去！請先到設定下載備份',1);return false}}
