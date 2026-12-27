@@ -49,10 +49,10 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(470px,94vw);font-size:
 const $=i=>document.getElementById(i),m=n=>(+n).toLocaleString('en-US'),KEY='yeji-demo-5',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},clock=()=>new Date().toTimeString().slice(0,5);
 // cfg 設定、days 每天每位設計師的單子
-let B={cfg:{D:['Andy','Ruby','阿水','小魚','彩鈴','林凱','宅宅'],A:['有君','Kiwe','心茹'],Q:[50,80,150,200,250,300,350,400,450,500,550,800,1000,1800,2000,2200,2500,2800],shop:50,pt:50,sp:[{name:'漲價前',from:'2026-01-01',to:'2026-11-30',pt:45}]},days:{}};
+let B={cfg:{D:['Andy','Ruby','阿水','小魚','彩鈴','林凱','宅宅'],A:['有君','Kiwe','心茹'],Q:[50,80,150,200,250,300,350,400,500,800,1000,1800,2000,2200,2500,2800],shop:50,pt:50,sp:[{name:'漲價前',from:'2026-01-01',to:'2026-11-30',pt:45}]},days:{}};
 let day=today(),live=true,cur='',tab='in',num='',undo={},pg=null,rev=null,fresh=false,mon='';
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg&&o.days)B=o;else if(!o)fresh=true}catch(e){}
-const fill0=()=>{B.work??={};B.closed??={};B.adj??={};B.cfg.fees??=[];B.cfg.rnd??='r';if(!B.cfg.qv){if(B.cfg.Q.join()==='150,200,250,300,400,450,500,550')B.cfg.Q=[50,80,150,200,250,300,350,400,450,500,550,800,1000,1800,2000,2200,2500,2800];B.cfg.qv=1}};fill0();
+const fill0=()=>{B.work??={};B.closed??={};B.adj??={};B.cfg.fees??=[];B.cfg.rnd??='r';if(!(B.cfg.qv>=2)){if(['150,200,250,300,400,450,500,550','50,80,150,200,250,300,350,400,450,500,550,800,1000,1800,2000,2200,2500,2800'].includes(B.cfg.Q.join()))B.cfg.Q=[50,80,150,200,250,300,350,400,500,800,1000,1800,2000,2200,2500,2800];B.cfg.qv=2}};fill0();
 // 試用版：第一次打開放假資料，方便看整張單子的樣子
 function seed(){
  let z=20261101;const rnd=()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},int=(a,b)=>a+Math.floor(rnd()*(b-a+1)),one=L=>L[int(0,L.length-1)];
@@ -138,7 +138,7 @@ function drawHome(){const q=$('nt2');q.hidden=!(lock&&lock.reset);if(!q.hidden){
 function draw(){$('date').value=day;$('date').max=today();$('dn').disabled=day>=today();$('old').hidden=day===today();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));if(tab!=='tot')rev=null;const N=names();if(!N.includes(cur))cur='';const home=!cur&&(tab==='in'||tab==='his');$('home').hidden=!home;['in','his','tot','sal','set'].forEach(i=>$(i).hidden=i!==tab||home||(i==='tot'&&!!rev));$('rev').hidden=!rev;
  if(home){free=false;return drawHome()}if(tab==='tot')return rev?drawRev():drawTot();if(tab==='set')return drawSet();if(tab==='his')return drawHis();if(tab==='sal')return drawSal();
  tabs($('who'));if(cur)paper($('paper'),cur,true);else $('paper').innerHTML='<p style="padding:12px"><b>請先到「設定」加設計師</b></p>';const s=peek(cur),c=calc(s);
- $('quick').innerHTML='';$('quick').className=B.cfg.Q.length>9?'many':'';B.cfg.Q.forEach(v=>btn($('quick'),v,()=>askAmt(v)).disabled=!cur);btn($('quick'),'其他金額',()=>askAmt(0),'oth').disabled=!cur;
+ $('quick').innerHTML='';$('quick').className=B.cfg.Q.length>9?'many':'';B.cfg.Q.forEach(v=>btn($('quick'),v,()=>askAmt(v)).disabled=!cur);{const b=btn($('quick'),'其他金額',()=>askAmt(0),'oth');b.disabled=!cur;if(B.cfg.Q.length>9)b.style.gridColumn=`span ${4-B.cfg.Q.length%4}`}
  {const q=inSp(B.cfg.sp,day),r=rateOf(s,day).pt;$('abh').textContent=q&&q.pt===r?`助理點數（${q.name}：1 點 ${r} 元）`:r!==B.cfg.pt?`助理點數（這天 1 點 ${r} 元）`:'助理點數（按名字，再選幾點）'}$('asst').innerHTML='';[...new Set([...B.cfg.A,...Object.keys(c.a)])].forEach(w=>{const d=document.createElement('div');d.className='as';btn(d,w+' 加點',()=>askPt(w),'p1').disabled=!cur;btn(d,'−1',()=>subPt(w)).disabled=!s.rows.some(r=>r.t==='pt'&&r.who===w&&!r.sp);btn(d,'特殊',()=>special(w)).disabled=!cur;$('asst').append(d)});
  $('undo').disabled=!(undo[day+'|'+cur]||[]).length}
 // 歷史：這位設計師每一天的單子，按下去看整張
