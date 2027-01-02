@@ -59,7 +59,7 @@ const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 // cfg 設定、days 每天每位設計師的單子
 let B={cfg:{D:['Andy','Ruby','阿水','小魚','彩鈴','林凱','宅宅'],A:['有君','Kiwe','心茹'],Q:[50,80,150,200,250,300,350,400,500,800,1000,1800,2000,2200,2500,2800],shop:50,pt:50,sp:[{name:'漲價前',from:'2026-01-01',to:'2026-11-30',pt:45}]},days:{}};
 // 雲端備份：cl 是這台的連線（另外存，不放進備份檔）。role：w 負責寫、r 只能看（RO）
-var GURL='https://script.google.com/macros/s/',CLW=3e3,GAS='',CID='',goTo=u=>location.assign(u);
+var GURL='https://script.google.com/macros/s/',CLW=3e3,GAS='AKfycbyyHhWSPt0TBQUeFY4DWqLZ2TisHrX_KwW8UmY-m_5RN8kBd6EaArkShgQSsdyNx4Q',CID='621273885066-9s1jfi621qk2stv7pltkhe9e8211i9a4.apps.googleusercontent.com',goTo=u=>location.assign(u);
 const CLK=KEY+'-cloud',DVK=KEY+'-dev';let cl=null,dev='',raw=null;try{cl=JSON.parse(localStorage.getItem(CLK));if(cl&&!cl.mail)cl=null;dev=localStorage.getItem(DVK)||'';if(!dev)localStorage.setItem(DVK,dev='d'+[...crypto.getRandomValues(new Uint32Array(4))].map(x=>x.toString(36)).join(''))}catch(e){}
 const RO=cl?.role==='r';if(RO){B.cfg.D=[];B.cfg.A=[];document.body.classList.add('ro')}
 let day=today(),live=true,cur='',tab='in',num='',undo={},pg=null,rev=null,fresh=false,mon='';
